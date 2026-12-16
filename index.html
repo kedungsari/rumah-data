@@ -74,8 +74,8 @@ body{
 
 /* Bintang halus */
 .stars{position:fixed;inset:0;z-index:0;pointer-events:none;}
-.star{position:absolute;width:2px;height:2px;background:var(--copper-light);border-radius:50%;opacity:0;animation:twinkle 3.5s ease-in-out infinite;}
-@keyframes twinkle{0%,100%{opacity:0;}50%{opacity:.7;}}
+.star{position:absolute;width:2px;height:2px;background:var(--copper-light);border-radius:50%;box-shadow:0 0 6px 1px rgba(240,217,192,.6);opacity:0;animation:twinkle 3.5s ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:0;}50%{opacity:.9;}}
 
 .glow{position:fixed;top:50%;left:50%;width:640px;height:640px;margin:-320px 0 0 -320px;background:radial-gradient(circle, rgba(200,154,122,.16) 0%, transparent 70%);border-radius:50%;z-index:0;animation:pulseGlow 4s ease-in-out infinite;pointer-events:none;}
 @keyframes pulseGlow{0%,100%{transform:scale(1);opacity:.7;}50%{transform:scale(1.15);opacity:1;}}
@@ -173,7 +173,8 @@ body{
 
 /* Hormati pengguna yang mematikan animasi */
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;}
+  *:not(.star),*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;}
+  /* bintang dikecualikan: tetap berkelap-kelip (hanya pudar-terang, tanpa gerakan) */
   .menu li,.logo-box,.tagline,.pilih,.footer-note{opacity:1!important;transform:none!important;}
 }
 </style>
@@ -226,13 +227,14 @@ body{
 // Taburan bintang kecil acak
 (function(){
   var wrap = document.getElementById('stars');
-  for(var i=0;i<40;i++){
+  for(var i=0;i<60;i++){
     var s = document.createElement('div');
     s.className = 'star';
     s.style.left = Math.random()*100+'%';
     s.style.top = Math.random()*100+'%';
     s.style.animationDelay = (Math.random()*3.5)+'s';
     s.style.animationDuration = (2.5+Math.random()*3)+'s';
+    if(i%5===0){ s.style.width = s.style.height = '3px'; }
     wrap.appendChild(s);
   }
 })();
