@@ -160,6 +160,29 @@ body{
 @keyframes kilau{0%,100%{box-shadow:0 10px 32px rgba(255,120,30,.42),0 0 0 1px rgba(255,255,255,.18) inset;}50%{box-shadow:0 14px 44px rgba(255,150,30,.72),0 0 0 1px rgba(255,255,255,.3) inset;}}
 @keyframes sapu{0%,55%{left:-60%;}100%{left:130%;}}
 
+/* ═══════════ KELAP-KELIP TOMBOL ═══════════ */
+.tbl::after{ /* titik-titik cahaya di dalam tombol */
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(circle at 24% 18%, #fff 0 1.5px, transparent 4px),
+    radial-gradient(circle at 46% 80%, #fff 0 1px, transparent 3px),
+    radial-gradient(circle at 68% 26%, #fff 0 2px, transparent 5px),
+    radial-gradient(circle at 80% 74%, #fff 0 1.5px, transparent 4px),
+    radial-gradient(circle at 95% 20%, #fff 0 1px, transparent 3px);
+  opacity:0;animation:kerlip 1.8s ease-in-out infinite;
+}
+@keyframes kerlip{0%,100%{opacity:0;}50%{opacity:.9;}}
+.menu li:nth-child(2) .tbl::after{animation-delay:.6s;}
+.menu li:nth-child(3) .tbl::after{animation-delay:1.2s;}
+
+/* bingkai menyala-redup */
+.menu li .tbl.rumah{--nyala:rgba(240,190,140,.75);animation:hidup 4.8s ease-in-out 2.2s infinite, nyala 1.8s ease-in-out infinite;}
+.menu li .tbl.peta{--nyala:rgba(94,234,212,.75);animation:hidup 4.8s ease-in-out 3.8s infinite, nyala 1.8s ease-in-out .6s infinite;}
+@keyframes nyala{
+  0%,100%{box-shadow:0 0 4px 0 transparent, inset 0 1px 0 rgba(255,255,255,.06);}
+  50%{box-shadow:0 0 20px 3px var(--nyala), inset 0 0 14px var(--nyala);}
+}
+
 .footer-note{position:fixed;bottom:14px;left:0;right:0;text-align:center;font-size:10px;color:var(--copper-dark);letter-spacing:.05em;z-index:2;pointer-events:none;opacity:0;animation:fadeUp .8s ease forwards 1.8s;}
 
 @media (max-width:480px){
@@ -173,8 +196,12 @@ body{
 
 /* Hormati pengguna yang mematikan animasi */
 @media (prefers-reduced-motion:reduce){
-  *:not(.star),*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;}
+  *:not(.star):not(.tbl),*::before,*:not(.tbl)::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;}
   /* bintang dikecualikan: tetap berkelap-kelip (hanya pudar-terang, tanpa gerakan) */
+  /* tombol tetap berkelap-kelip, tanpa membesar-mengecil */
+  .menu li .tbl.rumah{animation:nyala 1.8s ease-in-out infinite;}
+  .menu li .tbl.peta{animation:nyala 1.8s ease-in-out .6s infinite;}
+  .menu li .tbl.belanja{animation:kilau 1.8s ease-in-out 1.2s infinite;}
   .menu li,.logo-box,.tagline,.pilih,.footer-note{opacity:1!important;transform:none!important;}
 }
 </style>
